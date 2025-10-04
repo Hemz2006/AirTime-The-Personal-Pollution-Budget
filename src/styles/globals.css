@@ -1,0 +1,159 @@
+/* Tailwind CSS Directives - Required for all Tailwind classes */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Global Styles for AirTime App */
+
+/* Base body styles (from CRA, enhanced for Tailwind) */
+@layer base {
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f3f4f6; /* Tailwind gray-100 fallback */
+    color: #1f2937; /* Tailwind gray-800 */
+    line-height: 1.6;
+  }
+
+  /* Smooth scrolling for the entire app */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Code font for any <code> blocks (e.g., API keys) */
+  code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  }
+}
+
+/* Custom Component Layer - Reusable classes for AirTime UI */
+@layer components {
+  /* Eco-themed buttons (green/blue accents for sustainability) */
+  .btn-primary {
+    @apply bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200 shadow-md;
+  }
+
+  .btn-secondary {
+    @apply bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+
+  .btn-danger {
+    @apply bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+
+  /* Card styles for Dashboard components */
+  .card {
+    @apply bg-white rounded-lg shadow-md p-6 border border-gray-200;
+  }
+
+  .card-header {
+    @apply text-xl font-bold mb-4 text-gray-800 border-b border-gray-200 pb-2;
+  }
+
+  /* Alert styles */
+  .alert-warning {
+    @apply bg-yellow-50 border border-yellow-200 text-yellow-800 p-4 rounded-lg;
+  }
+
+  .alert-danger {
+    @apply bg-red-50 border border-red-200 text-red-800 p-4 rounded-lg;
+  }
+
+  /* Map container overrides (full height, no overflow issues) */
+  .leaflet-container {
+    @apply h-full w-full rounded-lg;
+  }
+
+  /* Budget tracker progress bar */
+  .progress-bar {
+    @apply bg-gray-200 rounded-full h-4;
+  }
+
+  .progress-fill {
+    @apply bg-green-500 h-4 rounded-full transition-all duration-500 ease-in-out;
+  }
+
+  /* Responsive grid for dashboard sections */
+  .dashboard-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+}
+
+/* Utility Layer - App-specific utilities */
+@layer utilities {
+  /* Custom eco-gradient background for hero/header */
+  .bg-eco-gradient {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  }
+
+  /* Custom shadow for elevated cards (e.g., map, charts) */
+  .shadow-eco {
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.1);
+  }
+
+  /* Hide scrollbar but keep scrolling (for clean UI) */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Animation for loading states */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+}
+
+/* Responsive Media Queries - Tailwind handles most, but custom for app */
+@media (max-width: 768px) {
+  /* Mobile adjustments for map and charts */
+  .leaflet-container {
+    height: 300px !important;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* Stack alerts vertically */
+  .alerts-container {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* Dark mode support (optional - toggle via class on <html>) */
+@media (prefers-color-scheme: dark) {
+  body {
+    @apply bg-gray-900 text-gray-100;
+  }
+
+  .card {
+    @apply bg-gray-800 border-gray-700;
+  }
+}
+
+/* Print styles (for exporting reports) */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+}
