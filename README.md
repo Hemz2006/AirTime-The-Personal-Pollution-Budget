@@ -24,20 +24,16 @@ npm install -D @types/proj4
 npm install geotiff proj4
 npm ls geotiff proj4
 npm run type-check
-
+```
 # Create environment file
 cp .env.example .env
-
+```env
 # Edit .env with your NASA credentials
 # NASA_TOKEN=your_nasa_jwt_token_here
 # NASA_USERNAME=your_nasa_username
 # WAQI_API_KEY=your_waqi_key (optional)
 
-# Start the FastAPI server (Windows)
-python zephra_api.py
 
-# Or use the batch file (Windows)
-start_backend.bat
 ```
 
 
@@ -61,8 +57,6 @@ Create a `.env` file in the backend directory with:
 # # NASA API Configuration (Required for real data)
 NASA_TOKEN=your_nasa_jwt_token_here
 NASA_USERNAME=your_nasa_username
-
-# WAQI API (Optional - used as fallback)
 WAQI_API_KEY=your_waqi_api_key
 
 # Server Configuration
@@ -116,7 +110,7 @@ AirTime/
 └── .gitignore              # Ignore node_modules, .env
 ```
 
-```
+
 
 ### APIs Used
 1. **TEMPO**:  - Air quality satellite data
@@ -127,39 +121,16 @@ AirTime/
 
 ## 🔍 Troubleshooting
 
-### Common Backend Issues
-```bash
-# Port 5000 in use
-netstat -ano | findstr :5000
-taskkill /PID <PID> /F
-
-# Missing dependencies
-pip install fastapi uvicorn aiohttp requests python-multipart
-```
 
 ### Common Frontend Issues
 ```bash
-# Clear npm cache
+Remove-Item -Recurse -Force node_modules
+Remove-Item package-lock.json -Force
 npm cache clean --force
-rm -rf node_modules package-lock.json
-npm install
-
 # Proxy connection issues - ensure backend is running on port 5000
 ```
 
-## 📦 Production Deployment
 
-### Backend
-```bash
-pip install gunicorn
-gunicorn -w 4 -k uvicorn.workers.UvicornWorker zephra_api:app --bind 0.0.0.0:5000
-```
-
-### Frontend
-```bash
-npm run build
-npx serve dist
-```
 
 ## Features:
 
@@ -172,10 +143,3 @@ npx serve dist
 🌐 **Progressive Web App** – Installable, offline-capable dashboard  
 ⚡ **FastAPI Performance** – Async backend with enhanced data processing  
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create feature branch: `git checkout -b feature/amazing-feature`
-3. Commit changes: `git commit -m 'Add amazing feature'`
-4. Push to branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
